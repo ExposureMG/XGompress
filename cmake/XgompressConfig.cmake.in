@@ -1,0 +1,17 @@
+@PACKAGE_INIT@
+
+set_and_check(_xgompress_libdir "@PACKAGE_CMAKE_INSTALL_LIBDIR@")
+set_and_check(_xgompress_includedir "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@")
+
+find_library(_xgompress_lib NAMES xgompress PATHS "${_xgompress_libdir}" NO_DEFAULT_PATH REQUIRED)
+
+if(NOT TARGET xgompress::xgompress)
+    add_library(xgompress::xgompress STATIC IMPORTED)
+    set_target_properties(xgompress::xgompress PROPERTIES
+        IMPORTED_LOCATION "${_xgompress_lib}"
+        INTERFACE_INCLUDE_DIRECTORIES "${_xgompress_includedir}"
+        INTERFACE_COMPILE_FEATURES "cxx_std_23"
+    )
+endif()
+
+check_required_components(Xgompress)
