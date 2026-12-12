@@ -110,6 +110,6 @@ Measured in Clang Release (`-O3`) with `libmspack` cross-decoding verification o
 
 ## Licensing
 
-xgompress is brought to you under the GNU General Public License Version 2.0.
+xgompress is brought to you under the LGPL Version 2.1 or Later
 
 See [LICENSE](LICENSE) for more information.
